@@ -8,11 +8,11 @@ options = {
   map_builder = MAP_BUILDER,                  -- 关联建图器配置实例
   trajectory_builder = TRAJECTORY_BUILDER,    -- 关联轨迹构建器配置实例
   map_frame = "map",                          -- 地图坐标系（ROS标准，固定为map）
-  tracking_frame = "imu_link",                -- 跟踪坐标系（imu）
+  tracking_frame = "laser",                   -- 跟踪坐标系（激光雷达）
   published_frame = "odom",                   -- 发布的里程计坐标系（ROS标准）
   odom_frame = "odom",                        -- 里程计坐标系（由麦轮小车里程计提供）
   provide_odom_frame = false,                 -- 不由Cartographer生成odom（使用小车自身odom）
-  publish_frame_projected_to_2d = false,      -- 不投影坐标系到2D，保留3D信息适配IMU
+  publish_frame_projected_to_2d = true,       -- 投影坐标系到2D
   use_odometry = true,                        -- 启用里程计（麦轮小车必须开启）
   use_nav_sat = false,                        -- 不使用GPS（无卫星模块）
   use_landmarks = false,                      -- 不使用地标（无人工地标）
@@ -27,7 +27,7 @@ options = {
   rangefinder_sampling_ratio = 1.,            -- 激光采样率100%（保证建图精度）
   odometry_sampling_ratio = 1.,               -- 里程计采样率100%（麦轮小车需完整里程计）
   fixed_frame_pose_sampling_ratio = 1.,       -- 固定坐标系位姿采样率100%
-  imu_sampling_ratio = 1.,                    -- IMU采样率100%（滤波后IMU数据稳定）
+  imu_sampling_ratio = 0.,                    -- 禁用IMU采样（无IMU）
   landmarks_sampling_ratio = 1.,              -- 地标采样率100%（无地标不影响）
 }
 
@@ -39,12 +39,12 @@ POSE_GRAPH.optimize_every_n_nodes = 50        -- 每50个节点优化一次
 POSE_GRAPH.constraint_builder.min_score = 0.65-- 约束匹配最低分数
 POSE_GRAPH.constraint_builder.global_localization_min_score = 0.65 -- 全局定位匹配分数（同步降低）
 
--- 2D轨迹构建器核心配置（适配麦轮+IMU）
+-- 2D轨迹构建器核心配置（适配麦轮无IMU）
 TRAJECTORY_BUILDER_2D.min_range = 0.1         -- 激光最小检测距离（过滤0.1m内噪声）
 TRAJECTORY_BUILDER_2D.max_range = 8.0         -- 激光最大检测距离（8m，匹配单线雷达性能）
 TRAJECTORY_BUILDER_2D.missing_data_ray_length = 0.5 -- 缺失数据的射线长度（默认0.5m）
-TRAJECTORY_BUILDER_2D.use_imu_data = true     -- 启用IMU数据（你的IMU已滤波，提升建图稳定性）
-TRAJECTORY_BUILDER_2D.imu_gravity_time_constant = 10.0 -- IMU重力时间常数
+TRAJECTORY_BUILDER_2D.use_imu_data = false    -- 禁用IMU数据（无IMU）
+TRAJECTORY_BUILDER_2D.imu_gravity_time_constant = 10.0 -- IMU重力时间常数（已禁用）
 
 -- 运动滤波配置（核心适配麦轮全向运动）
 TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(0.2) -- 角度阈值

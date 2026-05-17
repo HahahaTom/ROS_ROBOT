@@ -79,11 +79,6 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        imu_Link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
         lidar_Link:
           Alpha: 1
           Show Axes: false
@@ -126,8 +121,6 @@ Visualization Manager:
           Value: true
         base_link:
           Value: true
-        imu_Link:
-          Value: true
         lidar_Link:
           Value: true
         wheel_lb_Link:
@@ -146,8 +139,6 @@ Visualization Manager:
       Tree:
         base_footprint:
           base_link:
-            imu_Link:
-              {}
             lidar_Link:
               {}
             wheel_lb_Link:

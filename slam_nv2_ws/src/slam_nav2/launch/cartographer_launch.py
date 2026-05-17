@@ -41,12 +41,7 @@ def generate_launch_description():
             output='screen',
             parameters=[{'use_sim_time': use_sim_time}],
             arguments=['-configuration_directory', configuration_directory,
-                       '-configuration_basename', configuration_basename],
-            # 添加话题重映射
-            remappings=[
-                # 将Cartographer默认的IMU话题(/imu)映射到实际话题(/imu/data)
-                ('imu', 'imu/data'),
-            ]),
+                       '-configuration_basename', configuration_basename]),
 
         DeclareLaunchArgument(
             'resolution',
